@@ -1,0 +1,45 @@
+EDA REPORT: NYC Taxi Trips
+Trips analysed: 6382
+
+Descriptive statistics:
+       passengers  distance     fare      tip    total  duration_min
+count     6382.00   6382.00  6382.00  6382.00  6382.00       6382.00
+mean         1.54      3.05    13.03     1.97    18.47         14.44
+std          1.21      3.83    11.29     2.38    13.49         11.61
+min          0.00      0.01     1.00     0.00     1.30          0.03
+25%          1.00      1.00     6.50     0.00    10.80          6.58
+50%          1.00      1.66     9.50     1.70    14.16         10.97
+75%          2.00      3.24    15.00     2.80    20.30         18.56
+max          6.00     36.70   150.00    23.19   174.82        107.67
+
+Correlation:
+              passengers  distance  fare   tip  total  duration_min
+passengers          1.00      0.01  0.01  0.02   0.01         -0.01
+distance            0.01      1.00  0.95  0.47   0.94          0.82
+fare                0.01      0.95  1.00  0.47   0.97          0.88
+tip                 0.02      0.47  0.47  1.00   0.63          0.41
+total               0.01      0.94  0.97  0.63   1.00          0.85
+duration_min       -0.01      0.82  0.88  0.41   0.85          1.00
+
+Outlier counts (IQR rule): {'distance': 726, 'fare': 580, 'tip': 274, 'total': 588, 'duration_min': 357}
+
+Q1. Which pickup borough earns the most?
+                count   mean       sum
+pickup_borough                        
+Manhattan        5253  16.64  87435.69
+Queens            643  32.23  20722.78
+Brooklyn          374  19.22   7188.17
+Bronx              97  22.46   2178.46
+Unknown            15  21.63    324.42
+
+Q2. How do total and tip differ by payment type?
+             total   tip
+payment                 
+Unknown      14.20  0.00
+cash         14.73  0.00
+credit card  19.97  2.77
+Note: cash tips are usually not recorded, so do not read this as cash riders never tipping.
+
+Q3. Busiest pickup hour: 18:00 (416 trips)
+
+Q4. Distance vs fare correlation: 0.95
